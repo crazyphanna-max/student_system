@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <style>
+    :root {
+      --bg: #f3f6fd;
+      --card: #ffffff;
+      --primary: #2c63ff;
+      --accent: #34a853;
+      --text: #172a4d;
+      --muted: #5f6b85;
+      --danger: #de3b3b;
+      --border: #dce2f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #eef3ff 0%, #f9fbff 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 2.8vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .content {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(45, 68, 148, 0.08);
+      padding: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8faff;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(44, 99, 255, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 12px 24px rgba(44, 99, 255, 0.18);
+    }
+
+    .btn-secondary {
+      background: #f3f5ff;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .control-row input {
+      max-width: 320px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+
+    thead {
+      background: #eef2ff;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 16px 14px;
+      border-bottom: 1px solid #ecedf3;
+      vertical-align: middle;
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    tbody tr:hover {
+      background: rgba(44, 99, 255, 0.04);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: white;
+    }
+
+    .tag-grade {
+      background: #4f46e5;
+    }
+
+    .tag-age {
+      background: #0f766e;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 12px;
+      color: var(--muted);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .control-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .control-row input {
+        width: 100%;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Student Management System</h1>
+      <p>Add, edit, search, and manage student records in one easy interface. Changes are saved locally in your browser.</p>
+    </header>
+
+    <section class="card">
+      <div class="form-grid">
+        <div>
+          <label for="studentName">Student Name</label>
+          <input id="studentName" type="text" placeholder="e.g. Maria Lopez" />
+        </div>
+        <div>
+          <label for="studentAge">Age</label>
+          <input id="studentAge" type="number" min="1" max="120" placeholder="e.g. 17" />
+        </div>
+        <div>
+          <label for="studentGrade">Grade</label>
+          <select id="studentGrade">
+            <option value="">Select grade</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+        <div>
+          <label for="studentEmail">Email</label>
+          <input id="studentEmail" type="email" placeholder="example@email.com" />
+        </div>
+        <div>
+          <label for="studentPhone">Phone</label>
+          <input id="studentPhone" type="tel" placeholder="e.g. +1 555 123 4567" />
+        </div>
+        <div>
+          <label for="studentAddress">Address</label>
+          <textarea id="studentAddress" placeholder="City, School, District"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveButton" class="btn-primary">Save Student</button>
+        <button id="clearButton" class="btn-secondary">Clear Form</button>
+      </div>
+      <p class="hint">Use the form to add a new student or update an existing record. Click the edit icon in the table to populate the form.</p>
+    </section>
+
+    <section class="card">
+      <div class="control-row">
+        <input id="searchInput" type="search" placeholder="Search by name, grade, email, or phone" />
+        <button id="resetSearch" class="btn-secondary">Reset Search</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Grade</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">No students added yet. Use the form above to add the first student.</div>
+    </section>
+  </div>
+
+  <script>
+    const storageKey = 'studentManagementData';
+    const studentForm = {
+      name: document.getElementById('studentName'),
+      age: document.getElementById('studentAge'),
+      grade: document.getElementById('studentGrade'),
+      email: document.getElementById('studentEmail'),
+      phone: document.getElementById('studentPhone'),
+      address: document.getElementById('studentAddress')
+    };
+    const saveButton = document.getElementById('saveButton');
+    const clearButton = document.getElementById('clearButton');
+    const searchInput = document.getElementById('searchInput');
+    const resetSearch = document.getElementById('resetSearch');
+    const studentTableBody = document.getElementById('studentTableBody');
+    const emptyState = document.getElementById('emptyState');
+
+    let students = [];
+    let editingId = null;
+
+    function loadStudents() {
+      const stored = localStorage.getItem(storageKey);
+      students = stored ? JSON.parse(stored) : [];
+    }
+
+    function saveStudents() {
+      localStorage.setItem(storageKey, JSON.stringify(students));
+    }
+
+    function resetForm() {
+      editingId = null;
+      saveButton.textContent = 'Save Student';
+      studentForm.name.value = '';
+      studentForm.age.value = '';
+      studentForm.grade.value = '';
+      studentForm.email.value = '';
+      studentForm.phone.value = '';
+      studentForm.address.value = '';
+    }
+
+    function validateForm() {
+      if (!studentForm.name.value.trim()) {
+        alert('Please enter the student name.');
+        studentForm.name.focus();
+        return false;
+      }
+      if (!studentForm.age.value || Number(studentForm.age.value) < 1) {
+        alert('Please enter a valid age.');
+        studentForm.age.focus();
+        return false;
+      }
+      if (!studentForm.grade.value) {
+        alert('Please select a grade.');
+        studentForm.grade.focus();
+        return false;
+      }
+      if (!studentForm.email.value.trim()) {
+        alert('Please enter an email address.');
+        studentForm.email.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function getStudentData() {
+      return {
+        id: editingId || Date.now().toString(),
+        name: studentForm.name.value.trim(),
+        age: Number(studentForm.age.value),
+        grade: studentForm.grade.value,
+        email: studentForm.email.value.trim(),
+        phone: studentForm.phone.value.trim(),
+        address: studentForm.address.value.trim()
+      };
+    }
+
+    function addOrUpdateStudent() {
+      if (!validateForm()) return;
+      const data = getStudentData();
+      if (editingId) {
+        students = students.map(student => student.id === editingId ? data : student);
+      } else {
+        students.unshift(data);
+      }
+      saveStudents();
+      renderStudents();
+      resetForm();
+    }
+
+    function editStudent(id) {
+      const student = students.find(item => item.id === id);
+      if (!student) return;
+      editingId = id;
+      saveButton.textContent = 'Update Student';
+      studentForm.name.value = student.name;
+      studentForm.age.value = student.age;
+      studentForm.grade.value = student.grade;
+      studentForm.email.value = student.email;
+      studentForm.phone.value = student.phone;
+      studentForm.address.value = student.address;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('Delete this student record?')) return;
+      students = students.filter(student => student.id !== id);
+      saveStudents();
+      renderStudents();
+    }
+
+    function createActionButton(label, className, ariaLabel, onClick) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+      button.setAttribute('aria-label', ariaLabel);
+      button.addEventListener('click', onClick);
+      return button;
+    }
+
+    function renderStudents(filter = '') {
+      const query = filter.trim().toLowerCase();
+      const visibleStudents = students.filter(student => {
+        if (!query) return true;
+        return [student.name, student.grade, student.email, student.phone, student.address]
+          .join(' ')
+          .toLowerCase()
+          .includes(query);
+      });
+
+      studentTableBody.innerHTML = '';
+
+      if (visibleStudents.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      visibleStudents.forEach(student => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${student.name}</td>
+          <td><span class="tag tag-age">${student.age}</span></td>
+          <td><span class="tag tag-grade">${student.grade}</span></td>
+          <td>${student.email}</td>
+          <td>${student.phone || '-'}</td>
+          <td>${student.address || '-'}</td>
+        `;
+
+        const actionsCell = document.createElement('td');
+        actionsCell.style.display = 'flex';
+        actionsCell.style.gap = '10px';
+        actionsCell.style.flexWrap = 'wrap';
+
+        actionsCell.appendChild(createActionButton('Edit', 'btn-secondary', `Edit ${student.name}`, () => editStudent(student.id)));
+        actionsCell.appendChild(createActionButton('Delete', 'btn-danger', `Delete ${student.name}`, () => deleteStudent(student.id)));
+        row.appendChild(actionsCell);
+        studentTableBody.appendChild(row);
+      });
+    }
+
+    saveButton.addEventListener('click', addOrUpdateStudent);
+    clearButton.addEventListener('click', resetForm);
+    resetSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      renderStudents();
+    });
+    searchInput.addEventListener('input', () => renderStudents(searchInput.value));
+
+    loadStudents();
+    renderStudents();
+  </script>
+</body>
+</html>
